@@ -1,0 +1,84 @@
+
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starry Eco</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #00796b;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .menu, .page {
+      display: none;
+      padding: 2rem;
+      text-align: center;
+    }
+    .menu.active, .page.active {
+      display: block;
+    }
+    button {
+      padding: 1rem 2rem;
+      margin: 1rem;
+      font-size: 1rem;
+      background-color: #004d40;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00695c;
+    }
+    img.diagram {
+      max-width: 90%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Starry Eco</h1>
+  </header>  <section id="menu" class="menu active">
+    <h2>Main Menu</h2>
+    <button onclick="showPage('water')">Water Purification</button>
+    <button onclick="showPage('carbon')">Carbon Purification</button>
+    <button onclick="showPage('generator')">Force-Powered Generator</button>
+  </section>  <section id="water" class="page">
+    <h2>Water Purification</h2>
+    <p>This system converts dirty water into clean, drinkable water using low-cost filtration and UV purification.</p>
+    <button onclick="goBack()">Back to Menu</button>
+  </section>  <section id="carbon" class="page">
+    <h2>Carbon Purification</h2>
+    <p>Carbon filters remove harmful gases and particles, cleaning the air for a healthier environment.</p>
+    <button onclick="goBack()">Back to Menu</button>
+  </section>  <section id="generator" class="page">
+    <h2>Force-Powered Generator</h2>
+    <p>Instead of using traditional windmills, our project uses a compact generator that produces electricity when mechanical force is applied. This includes cranking, rotating, or pressing—converting kinetic energy into electrical power without relying on solar or wind energy. This makes it dependable, low-cost, and effective 24/7.</p>
+    <img src="https://i.imgur.com/K8hmdHd.png" alt="Generator Diagram" class="diagram">
+    <button onclick="alert('When you apply motion, such as turning a handle, it spins a magnet inside the generator, creating electricity. This simple method is powerful, eco-friendly, and highly efficient.')">How It Works</button>
+    <br>
+    <button onclick="goBack()">Back to Menu</button>
+  </section>  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.menu, .page').forEach(el => el.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function goBack() {
+      document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+      document.getElementById('menu').classList.add('active');
+    }
+  </script></body>
+</html>
